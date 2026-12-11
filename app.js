@@ -32,3 +32,53 @@ async function loadUsers() {
     }
 }
 
+function displayUsers() {
+    const q = search.value.trim().toLowerCase();
+
+    const filteredUsers = users.filter(u =>
+        u.name.toLowerCase().includes(q)
+    );
+
+    const sortedUsers = [...filteredUsers].sort((a, b) => {
+        return sortOrder === "asc"
+            ? a.name.localeCompare(b.name)
+            : b.name.localeCompare(a.name);
+    });
+
+    render(sortedUsers);
+}
+
+function render(list) {
+    if (list.length === 0) {
+        grid.innerHTML = "";
+        statusEl.textContent = "No users found.";
+        return;
+    }
+
+    statusEl.textContent = list.length + " user(s)";
+
+    grid.innerHTML = list.map(u => `
+        <article class="card">
+            <h3>${u.name}</h3>
+
+            <p>
+                Email:
+                <a href="mailto:${u.email}">${u.email}</a>
+            </p>
+
+            <p>
+                Company: ${u.company.name}
+            </p>
+
+            <p>
+                Website:
+                <a href="https://${u.website}" target="_blank" rel="noopener noreferrer">
+                    ${u.website}
+                </a>
+            </p>
+
+            <small>City: ${u.address.city}</small>
+        </article>
+    `).join("");
+}
+
