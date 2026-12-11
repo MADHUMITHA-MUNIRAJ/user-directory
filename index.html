@@ -6,13 +6,22 @@
     <title>User Directory</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
     <header>
       <h1>User Directory</h1>
+
       <input id="search" type="search" placeholder="Search by name..." />
+
+      <button id="sortBtn">Sort A-Z</button>
     </header>
+
     <p id="status">Loading...</p>
+
+    <button id="retryBtn" hidden>Retry</button>
+
     <main id="grid" class="grid"></main>
+
     <script src="app.js"></script>
   </body>
 </html>
