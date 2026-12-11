@@ -82,3 +82,18 @@ function render(list) {
     `).join("");
 }
 
+search.addEventListener("input", displayUsers);
+
+sortBtn.addEventListener("click", () => {
+    sortOrder = sortOrder === "asc" ? "desc" : "asc";
+
+    sortBtn.textContent = sortOrder === "asc"
+        ? "Sort A-Z"
+        : "Sort Z-A";
+
+    displayUsers();
+});
+
+retryBtn.addEventListener("click", loadUsers);
+
+loadUsers();
